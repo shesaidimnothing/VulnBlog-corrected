@@ -1,0 +1,10 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '8000:80'
+    volumes:
+      # Mount the .env.local file if you want to override it
+      - ./docker/.env.local:/app/.env.local:ro
